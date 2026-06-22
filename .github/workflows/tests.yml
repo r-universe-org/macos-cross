@@ -15,11 +15,11 @@ jobs:
       image: ghcr.io/r-universe-org/macos-cross/r-4.3-x86_64:latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Cross compile packages
         run: cd tests; ./build.sh
       - name: Upload binary packages
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: binaries
           path: tests/binaries
@@ -30,8 +30,8 @@ jobs:
     if: always()
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-      - uses: actions/download-artifact@v3
+        uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: binaries
           path: tests/binaries

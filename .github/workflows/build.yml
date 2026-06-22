@@ -14,23 +14,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to GHCR (GitHub Packages)
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build osxcross toolchain
-        uses: docker/build-push-action@v3
+        uses: docker/build-push-action@v7
         with:
           context: toolchain
           push: true
@@ -38,7 +38,7 @@ jobs:
             ghcr.io/${{github.repository}}:toolchain
 
       - name: Build R-4.3-x86_64
-        uses: docker/build-push-action@v3
+        uses: docker/build-push-action@v7
         with:
           context: R-4.3-x86_64
           push: true
